@@ -72,4 +72,3 @@ curl -X POST -H "Content-Type: multipart/form-data" -F "text_image=@path/to/text
 #### Example Response:
 - The response for Pirate Captcha is a decrypted string.
 - The response for Lobby Captcha is an integer (0, 1, 2, or 3).
-```
