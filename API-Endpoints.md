@@ -57,7 +57,7 @@ curl -X POST -H "Content-Type: multipart/form-data" -F "text_image=@path/to/text
 
 ***
 
-## Deprecated Endpoint
+## Deprecated Endpoints
 ### `POST /ikagod/ikabot`
 This endpoint is deprecated and combines the functionality of Pirate Captcha and Lobby Captcha. The data should be provided as either `upload_file` to solve a Pirate Captcha or `text_image` and `drag_icons` to solve a Lobby Captcha.
 
