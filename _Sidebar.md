@@ -1,0 +1,3 @@
+- [Home](https://github.com/Ikabot-Collective/IkabotAPI/wiki)
+- [Accessing the Hosted API](https://github.com/Ikabot-Collective/IkabotAPI/wiki/Accessing-the-Hosted-API)
+- [API Endpoints](https://github.com/Ikabot-Collective/IkabotAPI/wiki/API-Endpoints)
