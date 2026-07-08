@@ -2,25 +2,28 @@
 
 ### `GET /v1/token`
 
-This endpoint returns a valid Blackbox token.
+This endpoint returns a valid Blackbox token generated with a browser context aligned with Ikabot's default login configuration.
 
-* The `user_agent` parameter is **optional but strongly recommended**.
-* If provided, it must match one from the predefined list of supported user agents (`SupportedUserAgents.json`).
-* If omitted, a random supported user agent will be selected automatically.
+By default, the token is generated with:
 
-⚠️ **Important:** Using a random `user_agent` may cause **temporary account lockouts** because the generated token might not match Ikabot’s expected client configuration. To ensure reliability, always provide the correct `user_agent` corresponding to your environment.
+* `locale`: `en-GB`
+* `timezone_id`: `Europe/London`
 
 ### Request Parameters:
 
-* `user_agent` *(optional but recommended)*: A string representing the client's browser and operating system.
+* `user_agent` *(optional but strongly recommended)*: The browser user-agent used to generate the token.
+* `locale` *(optional)*: Browser locale used by Playwright. Defaults to `en-GB`.
+* `timezone_id` *(optional)*: Browser timezone used by Playwright. Defaults to `Europe/London`.
 
-#### Example Request (with user_agent — recommended):
+**Important:** The `user_agent` should match the client that will use the token. If omitted, the API may select a random supported user-agent, which can make the token less consistent with Ikabot's login request.
+
+#### Example Request (recommended):
 
 ```bash
-curl -X GET "http://api.com/v1/token?user_agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"
+curl -X GET "http://api.com/v1/token?user_agent=Mozilla/5.0%20(Windows%20NT%2010.0;%20Win64;%20x64)%20AppleWebKit/537.36%20(KHTML,%20like%20Gecko)%20Chrome/123.0.0.0%20Safari/537.36&locale=en-GB&timezone_id=Europe/London"
 ```
 
-#### Example Request (without user_agent — random fallback):
+#### Example Request (without parameters - fallback):
 
 ```bash
 curl -X GET "http://api.com/v1/token"
